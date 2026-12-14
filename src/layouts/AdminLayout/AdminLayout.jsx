@@ -1,5 +1,6 @@
 import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import ThemeToggle from '../../components/common/ThemeToggle';
 import { Package, ShoppingBag, ExternalLink, LogOut, Sparkles } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -12,49 +13,51 @@ export default function AdminLayout() {
   };
 
   const navItemClass = ({ isActive }) =>
-    `flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition ${
+    `flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] transition ${
       isActive
-        ? 'bg-neutral-800 text-white border border-neutral-700/60'
-        : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/60'
+        ? 'bg-cta text-cta-ink shadow-sm'
+        : 'text-muted hover:text-ink hover:bg-elevated'
     }`;
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans">
-      <header className="sticky top-0 z-40 bg-neutral-900/90 backdrop-blur-md border-b border-neutral-800 px-6 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link to="/admin" className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-neutral-100 flex items-center justify-center font-bold text-neutral-950 text-sm">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans transition-colors duration-300">
+      <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-xl border-b border-hairline px-6 py-3.5 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Link to="/admin" className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-cta text-cta-ink flex items-center justify-center font-serif font-semibold text-base">
               M
             </div>
-            <span className="text-sm font-semibold tracking-tight text-white uppercase">
-              Monokro Quản trị
+            <span className="font-serif text-lg font-semibold tracking-[0.18em] text-ink uppercase">
+              Monokro
             </span>
-            <span className="badge-minimal bg-neutral-800 text-neutral-300 border-neutral-700 text-[10px]">
+            <span className="badge-minimal border-accent/40 text-accent bg-accent/10">
               Admin
             </span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+
           <Link
             to="/"
             target="_blank"
-            className="btn-secondary !py-1.5 text-xs flex items-center gap-1.5"
+            className="btn-secondary !py-2 !px-4 text-[11px] flex items-center gap-1.5"
           >
             <span>Xem cửa hàng</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
 
-          <div className="hidden sm:flex flex-col text-right pl-4 border-l border-neutral-800">
-            <span className="text-xs font-medium text-neutral-200">{user?.name}</span>
-            <span className="text-[10px] text-neutral-400 uppercase tracking-widest">
+          <div className="hidden sm:flex flex-col text-right pl-4 border-l border-hairline">
+            <span className="text-xs font-semibold text-ink">{user?.name}</span>
+            <span className="text-[10px] text-muted uppercase tracking-widest font-mono">
               {user?.role}
             </span>
           </div>
 
           <button
             onClick={handleLogout}
-            className="p-2 rounded-lg text-neutral-400 hover:text-rose-400 hover:bg-neutral-800 transition"
+            className="p-2 rounded-full text-muted hover:text-rose-500 hover:bg-elevated transition"
             title="Đăng xuất"
           >
             <LogOut className="w-4 h-4" />
@@ -64,26 +67,26 @@ export default function AdminLayout() {
 
       <div className="flex-1 flex max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 gap-8">
         <aside className="w-60 flex-shrink-0 space-y-6 hidden md:block">
-          <div className="space-y-1">
-            <div className="px-3 pb-2 text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">
-              Quản lý danh mục
+          <div className="space-y-1.5">
+            <div className="px-3 pb-2 text-[10px] font-mono uppercase tracking-[0.2em] text-subtle font-semibold">
+              Điều hành cửa hàng
             </div>
             <NavLink to="/admin/products" className={navItemClass}>
               <Package className="w-4 h-4" />
-              <span>Sản phẩm & Danh mục</span>
+              <span>Sản phẩm &amp; Kho</span>
             </NavLink>
             <NavLink to="/admin/orders" className={navItemClass}>
               <ShoppingBag className="w-4 h-4" />
-              <span>Quản lý Đơn hàng</span>
+              <span>Đơn hàng</span>
             </NavLink>
           </div>
 
-          <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/40 p-4 space-y-2">
-            <div className="flex items-center gap-1.5 text-neutral-200 text-xs font-semibold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <div className="card-editorial p-4 space-y-2">
+            <div className="flex items-center gap-1.5 text-ink text-xs font-semibold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-accent" />
               Gợi ý vận hành
             </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
+            <p className="text-xs text-muted leading-relaxed font-light">
               Theo dõi và cập nhật trạng thái đơn hàng thường xuyên để khách hàng nhận được thông báo kịp thời.
             </p>
           </div>

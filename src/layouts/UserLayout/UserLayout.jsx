@@ -5,7 +5,7 @@ import CartDrawer from '../../components/common/CartDrawer';
 
 export default function UserLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-900 text-neutral-100">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink transition-colors duration-300">
       <UserHeader />
       <main className="flex-1">
         <Outlet />
@@ -15,4 +15,3 @@ export default function UserLayout() {
     </div>
   );
 }
-

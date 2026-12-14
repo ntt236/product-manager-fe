@@ -2,28 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================
+   MONOKRO — Quiet Luxury Dual-Theme Design System
+   Light Mode: Warm Alabaster Editorial Canvas (#FAF9F6)
+   Dark Mode:  Deep Obsidian Atelier Canvas (#0E0E10)
+   ========================================================= */
+:root {
+  --color-canvas: 250 249 246;     /* #FAF9F6 Warm Alabaster */
+  --color-surface: 255 255 255;    /* #FFFFFF Crisp White */
+  --color-elevated: 242 239 233;   /* #F2EFE9 Warm Stone */
+  --color-ink: 17 17 17;           /* #111111 Obsidian Ink */
+  --color-muted: 107 101 96;       /* #6B6560 Warm Taupe */
+  --color-subtle: 156 149 142;     /* #9C958E Editorial Caption */
+  --color-hairline: 230 226 218;   /* #E6E2DA Fine Divider */
+  --color-accent: 154 123 79;      /* #9A7B4F Antique Champagne */
+  --color-cta: 17 17 17;           /* #111111 Weighted Black CTA */
+  --color-cta-ink: 250 249 246;    /* #FAF9F6 Ivory Text on CTA */
+}
+
+.dark {
+  --color-canvas: 14 14 16;        /* #0E0E10 Deep Obsidian */
+  --color-surface: 22 22 25;       /* #161619 Soft Charcoal */
+  --color-elevated: 31 31 36;      /* #1F1F24 Elevated Slate */
+  --color-ink: 245 243 239;        /* #F5F3EF Warm Alabaster */
+  --color-muted: 160 155 147;      /* #A09B93 Subdued Silver */
+  --color-subtle: 112 108 102;     /* #706C66 Muted Caption */
+  --color-hairline: 39 39 44;      /* #27272C Obsidian Hairline */
+  --color-accent: 201 169 110;     /* #C9A96E Warm Champagne Gold */
+  --color-cta: 245 243 239;        /* #F5F3EF Ivory CTA */
+  --color-cta-ink: 14 14 16;       /* #0E0E10 Obsidian Text on CTA */
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-neutral-900 font-sans text-neutral-100 antialiased selection:bg-neutral-100 selection:text-neutral-950;
+    @apply bg-canvas font-sans text-ink antialiased selection:bg-cta selection:text-cta-ink transition-colors duration-300;
   }
 }
 
 @layer components {
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-100 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition-all hover:bg-white hover:shadow-lg hover:shadow-neutral-950/20 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-cta-ink transition-all duration-300 ease-editorial hover:opacity-90 hover:shadow-lg active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-700/60 bg-neutral-800/80 px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-neutral-200 backdrop-blur-sm transition-all hover:bg-neutral-800 hover:border-neutral-600 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface/90 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink backdrop-blur-sm transition-all duration-300 ease-editorial hover:border-ink/40 hover:bg-elevated active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed;
   }
+
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-950/40 border border-rose-800/50 px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-rose-300 transition-all hover:bg-rose-900/60 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-rose-600 dark:text-rose-300 transition-all duration-300 hover:bg-rose-500/20 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed;
   }
+
   .input-minimal {
-    @apply w-full rounded-lg border border-neutral-800 bg-neutral-900/90 px-3.5 py-2.5 text-sm text-neutral-100 placeholder-neutral-500 transition-all focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500;
+    @apply w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder-subtle transition-all duration-200 focus:border-ink/50 focus:outline-none focus:ring-2 focus:ring-accent/20;
   }
+
   .badge-minimal {
-    @apply inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-[0.14em] border border-hairline bg-elevated text-muted;
   }
+
+  .card-editorial {
+    @apply rounded-2xl border border-hairline bg-surface transition-all duration-300 ease-editorial;
+  }
+}
+
+/* =========================================================
+   Seamless Light Mode Adaptive Layer for Legacy Utility Classes
+   Ensures all modals, admin tables, checkout & order pages
+   render with crisp editorial contrast in Light Mode.
+   Use `.keep-dark` on photographic overlays to preserve dark scrims.
+   ========================================================= */
+html:not(.dark) .bg-neutral-950:not(.keep-dark) {
+  background-color: rgb(var(--color-canvas));
+}
+html:not(.dark) .bg-neutral-900:not(.keep-dark),
+html:not(.dark) .bg-neutral-900\/60:not(.keep-dark),
+html:not(.dark) .bg-neutral-900\/80:not(.keep-dark),
+html:not(.dark) .bg-neutral-900\/90:not(.keep-dark),
+html:not(.dark) .bg-neutral-900\/40:not(.keep-dark) {
+  background-color: rgb(var(--color-surface));
+}
+html:not(.dark) .bg-neutral-800:not(.keep-dark),
+html:not(.dark) .bg-neutral-800\/60:not(.keep-dark),
+html:not(.dark) .bg-neutral-800\/80:not(.keep-dark) {
+  background-color: rgb(var(--color-elevated));
+}
+html:not(.dark) .border-neutral-800:not(.keep-dark),
+html:not(.dark) .border-neutral-800\/80:not(.keep-dark),
+html:not(.dark) .border-neutral-800\/60:not(.keep-dark),
+html:not(.dark) .border-neutral-700:not(.keep-dark),
+html:not(.dark) .border-neutral-700\/60:not(.keep-dark),
+html:not(.dark) .border-neutral-900:not(.keep-dark) {
+  border-color: rgb(var(--color-hairline));
+}
+html:not(.dark) .divide-neutral-800 > :not([hidden]) ~ :not([hidden]),
+html:not(.dark) .divide-neutral-800\/80 > :not([hidden]) ~ :not([hidden]),
+html:not(.dark) .divide-neutral-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--color-hairline));
+}
+html:not(.dark) .text-white:not(.keep-dark):not(.keep-dark *),
+html:not(.dark) .text-neutral-100:not(.keep-dark):not(.keep-dark *),
+html:not(.dark) .text-neutral-200:not(.keep-dark):not(.keep-dark *) {
+  color: rgb(var(--color-ink));
+}
+html:not(.dark) .text-neutral-300:not(.keep-dark):not(.keep-dark *),
+html:not(.dark) .text-neutral-400:not(.keep-dark):not(.keep-dark *) {
+  color: rgb(var(--color-muted));
+}
+html:not(.dark) .text-neutral-500:not(.keep-dark):not(.keep-dark *) {
+  color: rgb(var(--color-subtle));
+}
+html:not(.dark) .hover\:bg-neutral-900:hover:not(.keep-dark),
+html:not(.dark) .hover\:bg-neutral-900\/90:hover:not(.keep-dark),
+html:not(.dark) .hover\:bg-neutral-800:hover:not(.keep-dark),
+html:not(.dark) .hover\:bg-neutral-800\/60:hover:not(.keep-dark) {
+  background-color: rgb(var(--color-elevated));
+}
+html:not(.dark) .hover\:text-white:hover:not(.keep-dark):not(.keep-dark *) {
+  color: rgb(var(--color-ink));
 }
 
 /* Custom subtle scrollbar */
@@ -32,12 +135,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #171717;
+  background: rgb(var(--color-canvas));
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 3px;
+  background: rgb(var(--color-hairline));
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: rgb(var(--color-subtle));
 }

@@ -1,14 +1,21 @@
 /**
  * Service API cơ bản bọc fetch API của trình duyệt.
+ * - Tự động chuẩn hóa API_BASE_URL (tự thêm /api nếu thiếu, tránh lỗi 404).
  * - Tự động đính kèm Token xác thực (Authorization: Bearer <token>) nếu có trong localStorage.
  * - Tự động parse JSON và chuẩn hóa thông báo lỗi từ backend.
  */
 
-const API_BASE_URL =
-  process.env.REACT_APP_API_URL || 'https://product-manager-7zlr.onrender.com/api';
+const rawBaseUrl = (
+  process.env.REACT_APP_API_URL || 'https://product-manager-7zlr.onrender.com/api'
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+const API_BASE_URL = rawBaseUrl.endsWith('/api') ? rawBaseUrl : `${rawBaseUrl}/api`;
 
 async function request(endpoint, options = {}) {
-  const url = `${API_BASE_URL}${endpoint}`;
+  const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const url = `${API_BASE_URL}${normalizedEndpoint}`;
   const token = localStorage.getItem('token');
 
   const headers = {
@@ -27,10 +34,9 @@ async function request(endpoint, options = {}) {
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      // Nếu server trả về lỗi, lấy message từ response hoặc fallback thông điệp mặc định
       const errorMessage =
         (data && data.message) ||
-        (data && data.errors && data.errors.map((e) => e.msg).join(', ')) ||
+        (data && data.errors && data.errors.map((e) => e.msg || e.message).join(', ')) ||
         `Lỗi hệ thống (${response.status})`;
 
       const error = new Error(errorMessage);
@@ -41,9 +47,10 @@ async function request(endpoint, options = {}) {
 
     return data;
   } catch (error) {
-    // Nếu là lỗi mạng không thể kết nối tới server
     if (error.name === 'TypeError' && error.message.includes('fetch')) {
-      throw new Error('Không thể kết nối đến máy chủ Backend (hãy kiểm tra xem server backend đã chạy chưa).');
+      throw new Error(
+        'Không thể kết nối đến máy chủ Backend (hãy kiểm tra xem server backend đã chạy chưa).'
+      );
     }
     throw error;
   }
@@ -61,4 +68,3 @@ export const api = {
 };
 
 export default api;
-
